@@ -10,6 +10,7 @@ Output: $MAKEFUN_OUTPUT_DIR/entry.txt (falls back to /output/entry.txt)
 """
 
 import os
+import sys
 
 MAX_CHARS = 600
 
@@ -20,13 +21,17 @@ assert 1 <= len(TEXT) <= MAX_CHARS and TEXT.strip()
 
 def main():
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="") as f:
-        f.write(TEXT)
-    # Verify the written file round-trips exactly (catches encoding/newline drift).
-    with open(path, encoding="utf-8", newline="") as f:
-        written = f.read()
+    try:
+        os.makedirs(out_dir, exist_ok=True)
+        path = os.path.join(out_dir, "entry.txt")
+        with open(path, "w", encoding="utf-8", newline="") as f:
+            f.write(TEXT)
+        # Verify the written file round-trips exactly (catches encoding/newline drift).
+        with open(path, encoding="utf-8", newline="") as f:
+            written = f.read()
+    except OSError as exc:
+        print(f"error: cannot write the entry to {out_dir}: {exc}", file=sys.stderr)
+        raise SystemExit(1)
     assert written == TEXT, f"entry.txt mismatch: wrote {len(TEXT)} chars, read {len(written)}"
     print(f"wrote {path}: {len(TEXT)} chars (gate 1-{MAX_CHARS})")
 

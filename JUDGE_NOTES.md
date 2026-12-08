@@ -8,3 +8,7 @@
 - Repo: https://github.com/Alter2728/u-cukimbekk-the-daily-solana-research-formula-6210d10f
 - Opens 2026-12-08T00:05:00Z (08:05 WITA 8 Dec), closes 2026-12-09T00:05:00Z.
   Submit only from a fresh session started at/after opening, after a genuine main.py revision.
+- Post-opening revision 2026-12-08 ~09:45 WITA (fresh session, started after opening):
+  main.py now verifies the written entry.txt round-trips byte-identical,
+  reports the character count, and exits 1 with a clear stderr message on a
+  write failure. Output re-verified at 596 characters, inside the 1–600 gate.
