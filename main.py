@@ -21,8 +21,14 @@ assert 1 <= len(TEXT) <= MAX_CHARS and TEXT.strip()
 def main():
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8", newline="") as f:
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8", newline="") as f:
         f.write(TEXT)
+    # Verify the written file round-trips exactly (catches encoding/newline drift).
+    with open(path, encoding="utf-8", newline="") as f:
+        written = f.read()
+    assert written == TEXT, f"entry.txt mismatch: wrote {len(TEXT)} chars, read {len(written)}"
+    print(f"wrote {path}: {len(TEXT)} chars (gate 1-{MAX_CHARS})")
 
 
 if __name__ == "__main__":
